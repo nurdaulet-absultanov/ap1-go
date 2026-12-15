@@ -10,7 +10,16 @@ func main() {
 	defer fmt.Println("done (deferred 1)")
 	defer fmt.Println("closing report (deferred 2)")
 
-	periods := []int{14, 0, -3, 45}
+	periods := make([]int, 3)
+
+	for i := range periods {
+		fmt.Printf("Enter loan period %d: ", i+1)
+
+		if _, err := fmt.Scan(&periods[i]); err != nil {
+			fmt.Println("Invalid input: enter an integer")
+			return
+		}
+	}
 
 	for i, days := range periods {
 		ok, msg := loan.ValidatePeriod(days)
